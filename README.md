@@ -4,7 +4,7 @@
 
 This repository provides a MuJoCo environment for studying how mechanics-aware residual control and recurrent policies affect grasping and fruit transfer. A six-axis arm follows a prescribed trajectory. A controller commands the six channels of a five-finger hand. A Burgers viscoelastic model estimates irreversible deformation from simulated contact loads.
 
-The repository supports two training workflows. **LMRPPO at 20 Hz** is one of the six controllers in the main comparison. **LMRPPO fine-tuning at 5 Hz** starts from the final 20 Hz policy trained by the user. Both workflows sample synthetic fruit from the same joint distribution.
+The repository supports two training workflows. **L-MR-PPO at 20 Hz** is one of the six controllers in the main comparison. **L-MR-PPO fine-tuning at 5 Hz** starts from the final 20 Hz policy trained by the user. Both workflows sample synthetic fruit from the same joint distribution.
 
 **This distribution contains no model weights.** Obtain the robot assets first. FFC runs without a learned model. All five learning methods require a calibrated mechanics observer, which you can fit locally before policy training.
 
@@ -90,7 +90,7 @@ The [fruit sampler](docs/fruit_sampler_config.json) draws mass and axial and rad
 | R-PPO | 94 | PPO residuals around FFC |
 | MR-PPO | 97 | Mechanics-aware residual control |
 | L-R-PPO | 94 | Recurrent residual control |
-| LMRPPO | 97 | Recurrent mechanics-aware residual control |
+| L-MR-PPO | 97 | Recurrent mechanics-aware residual control |
 
 The hand channels are little, ring, middle and index finger flexion, thumb flexion and thumb abduction, in that order. The 12 actions specify six position and six speed components. All five flexion channels accept 0 to 1000 raw. For thumb flexion, 0 raw is the fully open target used at reset and at the end of fixed release. Thumb abduction spans 0 to 890 raw. Each range maps linearly to the corresponding joint limits.
 
@@ -120,7 +120,7 @@ The actor and critic weights initialize a new recurrent PPO learner. All policy 
 
 ## Training configurations
 
-| Setting | Training at 20 Hz | LMRPPO fine-tuning at 5 Hz |
+| Setting | Training at 20 Hz | L-MR-PPO fine-tuning at 5 Hz |
 |---|---|---|
 | Physics step × substeps | 2 ms × 25 | 2 ms × 100 |
 | Episode limit | 20 s (400 decisions) | 20 s (100 decisions) |
