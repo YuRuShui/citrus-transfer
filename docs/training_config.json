@@ -1,0 +1,143 @@
+{
+  "protocol_version": "training_config",
+  "ppo": {
+    "n_steps": 2048,
+    "batch_size": 64,
+    "learning_rate": 0.0003,
+    "ent_coef": 0.0,
+    "log_std_init": -2.302585092994046,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "n_epochs": 10,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "policy": "MultiInputPolicy",
+    "net_arch": [
+      256,
+      256
+    ],
+    "activation_fn": "Tanh",
+    "device": "auto",
+    "observer_device": "auto"
+  },
+  "curriculum": {
+    "inherits": "four consecutive training stages",
+    "stages": {
+      "S1": {
+        "start_step": 0,
+        "end_step": 262144,
+        "stage_index": 0,
+        "friction_scale": 1.0,
+        "transfer_disturbance": false,
+        "pose_error": false
+      },
+      "S2": {
+        "start_step": 262144,
+        "end_step": 524288,
+        "stage_index": 1,
+        "friction_range": [
+          0.5,
+          2.0
+        ],
+        "transfer_disturbance": false,
+        "pose_error": false
+      },
+      "S3": {
+        "start_step": 524288,
+        "end_step": 786432,
+        "stage_index": 2,
+        "friction_range": [
+          0.5,
+          2.0
+        ],
+        "transfer_disturbance": {
+          "amplitude_range": [
+            0.0,
+            0.02
+          ],
+          "frequency_range": [
+            1.0,
+            2.0
+          ]
+        },
+        "pose_error": false
+      },
+      "S4": {
+        "start_step": 786432,
+        "end_step": 1048576,
+        "stage_index": 3,
+        "friction_range": [
+          0.5,
+          2.0
+        ],
+        "transfer_disturbance": {
+          "amplitude_range": [
+            0.0,
+            0.02
+          ],
+          "frequency_range": [
+            1.0,
+            2.0
+          ]
+        },
+        "pose_error": {
+          "translation_per_axis_m": [
+            -0.002,
+            0.002
+          ],
+          "rotation_angle_deg": [
+            -3.0,
+            3.0
+          ]
+        }
+      }
+    },
+    "rng_domain_codes": {
+      "friction": 11,
+      "transfer_amplitude": 23,
+      "transfer_frequency": 29,
+      "pose_translation": 31,
+      "pose_angle": 37,
+      "pose_axis": 41
+    }
+  },
+  "method_definitions": {
+    "D-PPO": {
+      "role": "secondary_learning_control",
+      "reward_profile": "transfer_reward",
+      "observation_version": "mechanics_observation_94d",
+      "observation_dimension": 94,
+      "base_controller": null,
+      "risk_reward": false,
+      "soft_attenuation": false,
+      "policy_mechanics_risk_vector": false
+    },
+    "R-PPO": {
+      "role": "secondary_learning_control",
+      "reward_profile": "transfer_reward",
+      "observation_version": "mechanics_observation_94d",
+      "observation_dimension": 94,
+      "base_controller": "FFC",
+      "residual_wrapper": "ordinary_residual",
+      "raw_residual_limit": 40.0,
+      "speed_residual_limit": 100.0,
+      "risk_reward": false,
+      "soft_attenuation": false,
+      "policy_mechanics_risk_vector": false
+    },
+    "MR-PPO": {
+      "role": "mechanics_aware_residual",
+      "reward_profile": "transfer_reward",
+      "observation_version": "risk_observation_97d",
+      "observation_dimension": 97,
+      "base_controller": "FFC",
+      "residual_wrapper": "mechanics_aware_residual",
+      "raw_residual_limit": 40.0,
+      "speed_residual_limit": 100.0,
+      "risk_reward": false,
+      "soft_attenuation": true,
+      "policy_mechanics_risk_vector": true
+    }
+  }
+}

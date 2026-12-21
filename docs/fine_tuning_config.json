@@ -1,0 +1,49 @@
+{
+  "method_id": "LMRPPO",
+  "seed": 10,
+  "source_control_hz": 20,
+  "observation_dimension": 97,
+  "action_dimension": 12,
+  "environment": {
+    "control_hz": 5,
+    "physics_dt_s": 0.002,
+    "frame_skip": 100,
+    "max_episode_seconds": 20,
+    "initial_raw": [0, 0, 0, 0, 0, 0],
+    "upper_raw": [1000, 1000, 1000, 1000, 1000, 890],
+    "initial_speed": 550,
+    "nominal_step_raw": [10, 10, 10, 10, 10, 40],
+    "command_step_raw": [10, 10, 10, 10, 10, 40],
+    "nominal_contact_ge_gf": [20, 20, 20, 20, 20, 30],
+    "observation_contact_ge_gf": [20, 20, 20, 20, 20, 20],
+    "raw_residual_limit": 40,
+    "speed_residual_limit": 100,
+    "speed_slew": 100,
+    "unload_raw": 20,
+    "release_raw_delta": 160,
+    "release_speed_slew": 400,
+    "force_delta_factor": 0.25,
+    "observer_dt_s": 0.2,
+    "rule": "Continue",
+    "reward_gamma": 0.96059601
+  },
+  "ppo": {
+    "n_steps": 512,
+    "batch_size": 64,
+    "learning_rate": 0.0003,
+    "gamma": 0.96059601,
+    "gae_lambda": 0.8145062499999999,
+    "n_epochs": 10,
+    "clip_range": 0.2,
+    "ent_coef": 0.0,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5
+  },
+  "training": {
+    "total_timesteps": 1048576,
+    "stage_timesteps": 262144,
+    "checkpoint_interval": 32768,
+    "check_lift_after": 131072,
+    "check_success_after_stage": "S1"
+  }
+}

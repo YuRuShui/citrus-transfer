@@ -1,0 +1,74 @@
+{
+  "protocol_version": "recurrent_ppo",
+  "status": "RECURRENT_PPO",
+  "parent_method": "MR-PPO",
+  "reward_profile": "transfer_reward",
+  "observation_dimension": 97,
+  "action_shape": [
+    12
+  ],
+  "ppo": {
+    "n_steps": 2048,
+    "batch_size": 64,
+    "learning_rate": 0.0003,
+    "ent_coef": 0.0,
+    "log_std_init": -2.302585092994046,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "n_epochs": 10,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "total_timesteps": 1048576,
+    "stage_timesteps": 262144,
+    "stage_count": 4
+  },
+  "policy": {
+    "algorithm": "RecurrentPPO",
+    "policy_type": "MultiInputLstmPolicy",
+    "implementation": "sb3_contrib.RecurrentPPO",
+    "lstm_hidden_size": 256,
+    "n_lstm_layers": 1,
+    "shared_lstm": false,
+    "enable_critic_lstm": true,
+    "net_arch": [
+      256,
+      256
+    ],
+    "activation_fn": "Tanh",
+    "memory_input": "single-step dictionary observation (94 or 97 dimensions)",
+    "episode_start_mask": "true_on_reset_and_after_terminal_or_truncated",
+    "deterministic_evaluation": true
+  },
+  "task_semantics": {
+    "source": "training_config",
+    "transfer_grasp_loss_confirm_s": 0.15,
+    "recovery": false,
+    "success_and_settle_semantics": "shared_task_configuration",
+    "compression_puncture_supervisor_failures": "shared_task_configuration",
+    "phase_clock": "shared_task_configuration",
+    "safety_constraint": "shared_task_configuration",
+    "soft_attenuation": "shared_task_configuration"
+  },
+  "training": {
+    "seeds": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "seed_role": "unified_full_budget_multiseed_training_set",
+    "from_scratch": true,
+    "training_split": "train",
+    "validation_read": false,
+    "test_read": false,
+    "confirmation_read": false,
+    "same_training_episode_sequence_claim": false
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "safety": {
+    "profile": "mechanics_aware_residual",
+    "absolute_irreversible_limit_mm": null,
+    "hardware_warning_utilization": 0.8,
+    "hardware_hard_utilization": 1.0,
+    "soft_creep_rate_gain": 0.25,
+    "soft_loading_rate_gain": 0.25,
+    "soft_concentration_gain": 0.25,
+    "minimum_global_positive_gain": 0.5,
+    "minimum_channel_concentration_gain": 0.75,
+    "positive_speed_residual_attenuation": true,
+    "speed_residual_units": "RH56_setspeed_command",
+    "creep_rate_reference_mm_s": 0.01,
+    "loading_rate_reference_N_s": 4.0,
+    "contact_hold_during_transfer": true
+  },
+  "reward": {
+    "minimum_loaded_force_N": 1.5
+  }
+}

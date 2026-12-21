@@ -1,0 +1,16 @@
+{
+  "protocol_version": "observer_training_config",
+  "online_observer": {
+    "model_version": "online_mechanics_observer",
+    "force_target": "burgers_load_force_N",
+    "loaded_target": "burgers_load_force_N > 0",
+    "zero_gate_source": "policy_visible_hand_force_gf",
+    "force_head": "softplus_unbounded_with_supervised_loaded_probability",
+    "reuse_existing_manifest": false,
+    "reuse_existing_weights": false,
+    "upper_force_cap_N": null,
+    "conservative_offset_application": "loaded_steps_only",
+    "axiality_supervision": "loaded_steps_only",
+    "irreversible_integration": "F_load/eta0(clip(F_load,5,45),axiality)"
+  }
+}

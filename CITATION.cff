@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying study when using this software."
+type: software
+title: "Dexterous citrus transfer with Burgers-v2"
+authors:
+  - family-names: Pan
+    given-names: Yanyu
+  - family-names: Zhang
+    given-names: Daode
+  - family-names: Zhou
+    given-names: Quming
+  - family-names: Hu
+    given-names: Xinyu
+license: MIT
+references:
+  - type: unpublished
+    title: "Residual reinforcement learning for dexterous hand control in citrus fruit transfer: A simulation study of mechanics-aware control and recurrent policies"
+    authors:
+      - family-names: Pan
+        given-names: Yanyu
+      - family-names: Zhang
+        given-names: Daode
+      - family-names: Zhou
+        given-names: Quming
+      - family-names: Hu
+        given-names: Xinyu

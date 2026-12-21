@@ -1,0 +1,109 @@
+<mujoco model="citrus hand transfer task">
+
+  <statistic center="0 0 .75" extent="1.2" meansize="0.05"/>
+  <compiler angle="radian" autolimits="true"/>
+
+  <option timestep="0.002" gravity="0 0 -9.81">
+    <flag contact="enable"/>
+  </option>
+
+  <asset>
+    <texture builtin="flat" name="orange_tex"
+             width="64" height="64" rgb1="1.0 0.5 0.0" rgb2="0.9 0.4 0.0"/>
+    <material name="table_mat" rgba="0.82 0.84 0.85 1" specular="0.05"/>
+    <material name="orange_skin" texture="orange_tex" specular="0.1"
+              shininess="0.2" rgba="1.0 0.50 0.05 1"/>
+    <material name="orange_flesh" rgba="1.0 0.55 0.1 1" specular="0"/>
+    <material name="box_mat" rgba="0.05 0.25 0.85 1" specular="0.05"/>
+  </asset>
+
+  <default>
+    <default class="orange_contact">
+
+      <geom solref="-22110.01725502309 -297.3887506616421"
+            solimp="0.23596994560843815 0.4264087075191484 0.025959679309262167 0.11194991403553746 2.9638747459933437"
+            friction="0.9 0.02 0.005"
+            condim="4" priority="1" contype="1" conaffinity="1"/>
+    </default>
+    <default class="box_contact">
+      <geom solref="0.005 1" solimp="0.9 0.99 0.0005"
+            friction="0.6 0.01 0.001"
+            condim="3" contype="1" conaffinity="1"/>
+    </default>
+    <default class="table_contact">
+      <geom solref="0.004 1" solimp="0.95 0.99 0.0001"
+            friction="0.5 0.01 0.001"
+            condim="3" contype="1" conaffinity="1"/>
+    </default>
+  </default>
+
+  <worldbody>
+    <!--
+      Disable-able compliant support for the hand-only transfer task.  The
+      mocap pose is synchronized to the sampled fruit pose at reset; the weld
+      is released only after supported grasp verification.
+    -->
+    <body name="fruit_support_anchor" mocap="true" pos="0.10 -0.17 0.972375">
+      <site name="fruit_support_anchor_site" type="sphere" size="0.002"
+            rgba="0.2 0.8 1 0.25"/>
+    </body>
+    <!-- The 1.20 x 1.00 m table top is at world z=0.79 m. -->
+    <body name="table" pos="0 0 0.395">
+      <geom name="table_surface" type="box" size="0.6 0.5 0.395"
+            mass="1" material="table_mat" class="table_contact"/>
+    </body>
+
+    <body name="target_box" pos="0.10 0.17 0.79">
+      <geom name="tgt_bottom" type="box"
+            size="0.200 0.150 0.0025" pos="0 0 0.0025"
+            material="box_mat" class="box_contact" mass="0.3"/>
+      <geom name="tgt_front" type="box"
+            size="0.190 0.0075 0.0675" pos="0 0.1425 0.0725"
+            material="box_mat" class="box_contact" mass="0.1"/>
+      <geom name="tgt_back" type="box"
+            size="0.190 0.0075 0.0675" pos="0 -0.1425 0.0725"
+            material="box_mat" class="box_contact" mass="0.1"/>
+      <geom name="tgt_left" type="box"
+            size="0.005 0.150 0.0675" pos="-0.195 0 0.0725"
+            material="box_mat" class="box_contact" mass="0.1"/>
+      <geom name="tgt_right" type="box"
+            size="0.005 0.150 0.0675" pos="0.195 0 0.0725"
+            material="box_mat" class="box_contact" mass="0.1"/>
+      <site name="target_box_center" type="box"
+            pos="0 0 0.0725" size="0.190 0.135 0.0675"
+            rgba="0 0 1 0.05"/>
+    </body>
+
+    <!-- The reset routine places the fruit at the palm-relative pregrasp pose. -->
+    <body name="orange" pos="0.10 -0.17 0.972375">
+      <freejoint name="orange_free"/>
+      <inertial pos="0 0 0" mass="0.18079"
+                diaginertia="0.00008336997517375 0.00008336997517375 0.00009555275791"/>
+      <geom name="orange_outer" type="ellipsoid"
+            size="0.03635 0.03635 0.031375"
+            material="orange_skin" class="orange_contact" group="1"/>
+      <geom name="orange_inner" type="ellipsoid"
+            size="0.0287 0.0287 0.0253"
+            material="orange_flesh" contype="0" conaffinity="0"
+            group="2" rgba="1 0.6 0.1 0.4"/>
+      <geom name="orange_navel" type="sphere" size="0.006"
+            pos="0 0 0.0295" rgba="0.8 0.35 0.0 1"
+            contype="0" conaffinity="0" group="1"/>
+      <site name="orange_center" type="ellipsoid" size="0.03735 0.03735 0.032375"
+            pos="0 0 0" rgba="1 1 0 0"/>
+    </body>
+  </worldbody>
+
+  <equality>
+    <!-- Engineering-soft initial support; contact solref/solimp are unchanged. -->
+    <weld name="fruit_initial_support"
+          body1="fruit_support_anchor" body2="orange"
+          solref="0.05 1" solimp="0.9 0.95 0.001 0.5 2"/>
+  </equality>
+
+  <sensor>
+    <touch name="orange_touch" site="orange_center"/>
+    <velocimeter name="orange_vel" site="orange_center"/>
+  </sensor>
+
+</mujoco>
